@@ -5,6 +5,9 @@ function StudentCard(props) {
       <p>Email: {props.email}</p>
       <p>ID: {props.id}</p>
       <p>Major: {props.major}</p>
+      <button onClick={() => props.onDelete(props.id)}>
+  Delete
+</button>
     </div>
   )
 }
