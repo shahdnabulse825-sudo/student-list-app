@@ -1,9 +1,100 @@
+import { useState } from 'react'
+import Header from './components/Header'
+import StudentCard from './components/StudentCard'
+import StudentList from './components/StudentList'
+import './App.css'
+
 function App() {
-  return (
-    <div>
-      <h1>Student List Application</h1>
-    </div>
-  )
+  const [students, setStudents] = useState ([
+  
+  {
+    id: 1,
+    name: "Shahd",
+    email: "shahd@gmail.com",
+    major: "Computer Engineering"
+  },
+  {
+    id: 2,
+    name: "Ahmad",
+    email: "ahmad@gmail.com",
+    major: "Computer Science"
+  },
+  {
+    id: 3,
+    name: "Sara",
+    email: "sara@gmail.com",
+    major: "Software Engineering"
+  },
+  {
+    id: 4,
+    name: "Lina",
+    email: "lina@gmail.com",
+    major: "Computer Engineering"
+  },
+  {
+    id: 5,
+    name: "Omar",
+    email: "omar@gmail.com",
+    major: "Information Technology"
+  }
+])
+const [name, setName] = useState('')
+const [email, setEmail] = useState('')
+const [major, setMajor] = useState('')
+function handleSubmit(e) {
+ e.preventDefault()
+  const newStudent = {
+id: students.length + 1,
+name: name,
+email: email,
+major: major
+}
+  setStudents([...students, newStudent])
+setName('')
+setEmail('')
+setMajor('')
+}
+function handleDelete(id) {
+  setStudents(students.filter((student) => student.id !== id))
+}
+
+ return (
+  <div>
+    <Header />
+
+<form onSubmit={handleSubmit}>
+        <label>Student Name:
+        </label>
+      <input
+        type="text"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+
+      <label>Email:</label>
+      <input
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
+
+      <label>Major:</label>
+      <input
+        type="text"
+        value={major}
+        onChange={(e) => setMajor(e.target.value)}
+      />
+      <button type="submit">
+        Add Student
+        </button>
+    </form>
+
+    <StudentList
+  students={students}
+  onDelete={handleDelete}
+/>
+  </div>
+)
 }
 
 export default App
