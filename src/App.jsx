@@ -5,37 +5,36 @@ import StudentList from './components/StudentList'
 import './App.css'
 
 function App() {
-  const [students, setStudents] = useState ([
-  
+ const [students, setStudents] = useState([
   {
     id: 1,
-    name: "Shahd",
-    email: "shahd@gmail.com",
-    major: "Computer Engineering"
-  },
-  {
-    id: 2,
-    name: "Ahmad",
+    name: "Ahmad Ali",
     email: "ahmad@gmail.com",
     major: "Computer Science"
   },
   {
-    id: 3,
-    name: "Sara",
+    id: 2,
+    name: "Sara Mohammed",
     email: "sara@gmail.com",
     major: "Software Engineering"
   },
   {
+    id: 3,
+    name: "Omar Khaled",
+    email: "omar@gmail.com",
+    major: "Information Technology"
+  },
+  {
     id: 4,
-    name: "Lina",
+    name: "Lina Samir",
     email: "lina@gmail.com",
-    major: "Computer Engineering"
+    major: "Computer Science"
   },
   {
     id: 5,
-    name: "Omar",
-    email: "omar@gmail.com",
-    major: "Information Technology"
+    name: "Noor Ahmed",
+    email: "noor@gmail.com",
+    major: "Cybersecurity"
   }
 ])
 const [name, setName] = useState('')
