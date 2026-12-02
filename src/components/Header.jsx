@@ -1,10 +1,8 @@
 function Header() {
   return (
-    <header>
       <h1>
-        Student List Application
+        Student List 
       </h1>
-    </header>
   )
 }
 
